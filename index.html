@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金晶课题组 · JJ Team | 中国医学科学院药物研究所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16213E;
+    --ink-soft:#3A4460;
+    --paper:#F5F6F8;
+    --white:#FFFFFF;
+    --coral:#D64550;
+    --teal:#2A9D8F;
+    --line:#E1E4EA;
+    --muted:#6B7280;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Inter","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:"Noto Serif SC","Songti SC",serif;}
+  .mono{font-family:"JetBrains Mono",monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(245,246,248,0.9); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:66px;}
+  .brand{display:flex; align-items:baseline; gap:8px;}
+  .brand .zh{font-family:"Noto Serif SC",serif; font-weight:700; font-size:18px;}
+  .brand .en{font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--coral); letter-spacing:0.1em;}
+  .navlinks{display:flex; gap:26px; font-size:14px; font-weight:500;}
+  .navlinks a{position:relative; padding:4px 0; color:var(--ink-soft);}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--coral); transition:width .25s ease;}
+  .navlinks a:hover::after{width:100%;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:88vh; display:flex; align-items:flex-end;
+    color:var(--white); overflow:hidden;
+  }
+  .hero img.bg{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 20%;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(22,33,62,0.35) 0%, rgba(22,33,62,0.55) 55%, rgba(22,33,62,0.94) 100%);
+  }
+  .hero-content{position:relative; z-index:2; padding:0 0 64px;}
+  .hero .eyebrow{
+    font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:0.08em;
+    color:#FFD9DC; margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .hero .eyebrow::before{content:"§"; color:var(--coral); font-size:16px;}
+  .hero h1{font-size:clamp(34px,5.4vw,58px); font-weight:900; line-height:1.2; max-width:820px; margin-bottom:20px;}
+  .hero p.lead{max-width:620px; font-size:16px; color:#DDE1EC; margin-bottom:36px;}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:0; border-top:1px solid rgba(255,255,255,0.25); padding-top:20px; max-width:760px;}
+  .stat{padding:0 28px 0 0; margin-right:28px; border-right:1px solid rgba(255,255,255,0.22);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:"Noto Serif SC",serif; font-weight:700; font-size:28px; color:var(--white);}
+  .stat .label{font-size:12px; color:#C6CBDA; margin-top:2px;}
+
+  section{padding:84px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:44px; gap:24px; flex-wrap:wrap;}
+  .section-head h2{font-size:30px; font-weight:700;}
+  .section-head .idx{font-family:"JetBrains Mono",monospace; color:var(--coral); font-size:13px;}
+  .section-desc{max-width:600px; color:var(--muted); font-size:15px;}
+
+  /* ---------- PI intro ---------- */
+  .pi{display:grid; grid-template-columns:220px 1fr; gap:44px; align-items:start;}
+  @media(max-width:720px){ .pi{grid-template-columns:1fr;} }
+  .pi-photo{
+    width:100%; aspect-ratio:3/4; background:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    color:#8B93B0; font-family:"JetBrains Mono",monospace; font-size:12px;
+    border-radius:2px;
+  }
+  .pi-body h3{font-size:22px; margin-bottom:4px;}
+  .pi-body .title{font-size:13px; color:var(--coral); font-family:"JetBrains Mono",monospace; margin-bottom:18px;}
+  .pi-body p{color:var(--ink-soft); font-size:15px; margin-bottom:14px; max-width:680px;}
+  .pi-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .pi-tags span{
+    font-size:12px; padding:5px 12px; border:1px solid var(--line); border-radius:20px; color:var(--muted);
+  }
+
+  /* ---------- research directions ---------- */
+  .directions{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .direction-card{background:var(--white); padding:30px 26px; position:relative; transition:transform .2s ease, box-shadow .2s ease;}
+  .direction-card:hover{transform:translateY(-4px); box-shadow:0 10px 28px rgba(22,33,62,0.1); z-index:2;}
+  .direction-card .no{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--teal); margin-bottom:14px; display:block;}
+  .direction-card h3{font-size:18px; margin-bottom:10px;}
+  .direction-card p{font-size:14px; color:var(--muted);}
+
+  /* ---------- achievements ---------- */
+  .ach-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:40px;}
+  .ach-stat{background:var(--white); padding:26px 20px; text-align:left;}
+  .ach-stat .num{font-family:"Noto Serif SC",serif; font-weight:700; font-size:34px; color:var(--ink);}
+  .ach-stat .num em{color:var(--coral); font-style:normal;}
+  .ach-stat .label{font-size:13px; color:var(--muted); margin-top:6px;}
+
+  .figure-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media(max-width:800px){ .figure-grid{grid-template-columns:1fr;} }
+  .figure-card{background:var(--white); border:1px solid var(--line); overflow:hidden; cursor:zoom-in;}
+  .figure-card .cap{padding:14px 18px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .figure-card .cap .t{font-size:14px; font-weight:600;}
+  .figure-card .cap .z{font-size:11px; font-family:"JetBrains Mono",monospace; color:var(--muted);}
+  .figure-card img{width:100%; height:auto;}
+
+  /* ---------- team gallery ---------- */
+  .team-tabs{display:flex; gap:8px; margin-bottom:32px; flex-wrap:wrap;}
+  .tab-btn{
+    font-size:13px; font-family:"JetBrains Mono",monospace; padding:8px 16px;
+    border:1px solid var(--line); background:var(--white); cursor:pointer; color:var(--muted);
+    border-radius:20px; transition:all .15s ease;
+  }
+  .tab-btn.active{background:var(--ink); color:var(--white); border-color:var(--ink);}
+  .team-panel{display:none;}
+  .team-panel.active{display:block;}
+  .photo-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;}
+  .photo-card{border:1px solid var(--line); background:var(--white); overflow:hidden; cursor:zoom-in; transition:box-shadow .2s ease;}
+  .photo-card:hover{box-shadow:0 8px 20px rgba(22,33,62,0.1);}
+  .photo-card img{width:100%; height:auto;}
+
+  /* ---------- recruit / contact ---------- */
+  .contact{background:var(--ink); color:var(--paper);}
+  .contact .section-head h2, .contact .section-head .idx{color:var(--paper);}
+  .contact .section-desc{color:#AEB4C6;}
+  .contact-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:48px;}
+  @media(max-width:800px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-info dl{display:grid; grid-template-columns:auto 1fr; gap:12px 20px; font-size:14px;}
+  .contact-info dt{font-family:"JetBrains Mono",monospace; color:var(--teal); font-size:12px; padding-top:2px;}
+  .contact-info dd{color:var(--white);}
+  .contact-info dd a:hover{color:var(--coral);}
+  .recruit-box{border:1px solid #303a5c; padding:26px; font-size:14px; color:#CBD0DE;}
+  .recruit-box h3{color:var(--white); font-size:16px; margin-bottom:12px;}
+  .recruit-box p{margin-bottom:10px;}
+
+  footer{padding:26px 0; text-align:center; font-size:12px; color:var(--muted); background:var(--paper);}
+
+  /* lightbox */
+  .lightbox{
+    position:fixed; inset:0; background:rgba(22,33,62,0.92); display:none;
+    align-items:center; justify-content:center; z-index:100; padding:40px; cursor:zoom-out;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:100%; max-height:90vh; border-radius:2px;}
+
+  .fade-in{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .fade-in.visible{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .fade-in{opacity:1; transform:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="zh">金晶课题组</span><span class="en">JJ TEAM</span></div>
+    <div class="navlinks">
+      <a href="#pi">课题组负责人</a>
+      <a href="#research">研究方向</a>
+      <a href="#achievements">科研成果</a>
+      <a href="#team">团队风采</a>
+      <a href="#contact">联系我们</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <img class="bg" src="images/hero-team.jpg" alt="金晶课题组团队合影">
+  <div class="wrap hero-content">
+    <div class="eyebrow">中国医学科学院药物研究所 · 2027年招生宣传</div>
+    <h1>炎症免疫相关疾病<br>创新药物研发——面向国家战略和重大需求</h1>
+    <p class="lead">金晶课题组（JJ Team）聚焦肿瘤药理学与炎症免疫调控，围绕恶性肿瘤、肺部炎症/纤维化等重大疾病的分子机制开展研究，并推动源头创新药物的发现与转化。</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">33+</div><div class="label">近五年发表SCI论文</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">主持国家级项目</div></div>
+      <div class="stat"><div class="num">17</div><div class="label">授权发明专利</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pi">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>课题组负责人</h2>
+        <p class="section-desc">Principal Investigator</p>
+      </div>
+      <div class="idx">01 / PI</div>
+    </div>
+    <div class="pi">
+      <div class="pi-photo">PHOTO</div>
+      <div class="pi-body">
+        <h3>金晶</h3>
+        <div class="title mono">博士生导师 · 国家高层次人才计划青年项目</div>
+        <p>北京协和医学院药理学博士，美国弗吉尼亚大学访问学者，主要从事炎症免疫相关疾病的药理学研究与新药研发。已参与完成的两个1类新药获得CFDA临床批件并正在开展Ⅰ期临床研究。</p>
+        <p>近五年以通讯作者身份在 Nature Cell Biology、Acta Pharmaceutica Sinica B、Journal of Medicinal Chemistry 等国际主流期刊发表多篇研究论文，获得国内外授权专利17项，另有32项专利在申请中。</p>
+        <p>担任中国药理学会生化与分子药理学专业委员会委员、中国药理学会抗炎免疫青年委员会委员、《药学学报》中英文刊青年编委等学术职务；主讲北京协和医学院研究生课程《药理学研究进展讲座》《抗肿瘤药物研究与实验技术》。</p>
+        <div class="pi-tags">
+          <span>天然药物活性物质与功能全国重点实验室</span>
+          <span>新药作用机制研究与药效评价北京市重点实验室</span>
+          <span>创新药物非临床药物代谢及PK/PD研究北京市重点实验室</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>研究方向</h2>
+        <p class="section-desc">围绕炎症免疫相关疾病的创新药物研发，课题组目前聚焦以下三个方向。</p>
+      </div>
+      <div class="idx">02 / RESEARCH</div>
+    </div>
+    <div class="directions">
+      <div class="direction-card fade-in">
+        <span class="no">DIR.01</span>
+        <h3>肿瘤药理学</h3>
+        <p>解析恶性肿瘤增殖、转移及免疫逃逸相关的分子通路，为肿瘤靶向与免疫治疗提供新靶点和候选药物。</p>
+      </div>
+      <div class="direction-card fade-in">
+        <span class="no">DIR.02</span>
+        <h3>炎症 / 纤维化疾病药理</h3>
+        <p>研究肺部炎症、特发性肺纤维化（IPF）等慢性炎症损伤的发生发展机制，探索干预策略。</p>
+      </div>
+      <div class="direction-card fade-in">
+        <span class="no">DIR.03</span>
+        <h3>炎症免疫调控</h3>
+        <p>聚焦免疫微环境与炎症信号网络（PI3K、鞘脂信号通路等），揭示炎症免疫调控的关键节点。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>科研成果</h2>
+        <p class="section-desc">近五年代表性产出。点击图片可查看完整发表文章与项目列表。</p>
+      </div>
+      <div class="idx">03 / OUTPUT</div>
+    </div>
+    <div class="ach-stats">
+      <div class="ach-stat"><div class="num"><em>33</em></div><div class="label">近五年发表SCI论文</div></div>
+      <div class="ach-stat"><div class="num"><em>9</em></div><div class="label">影响因子 &gt;10 论文</div></div>
+      <div class="ach-stat"><div class="num"><em>13</em></div><div class="label">通讯作者顶刊论文</div></div>
+      <div class="ach-stat"><div class="num"><em>5</em></div><div class="label">主持国家级项目</div></div>
+    </div>
+    <div class="figure-grid">
+      <div class="figure-card fade-in" onclick="openLightbox('images/publications.png')">
+        <img src="images/publications.png" alt="发表文章列表">
+        <div class="cap"><span class="t">发表文章一览</span><span class="z mono">点击放大</span></div>
+      </div>
+      <div class="figure-card fade-in" onclick="openLightbox('images/projects.png')">
+        <img src="images/projects.png" alt="近五年承担项目列表">
+        <div class="cap"><span class="t">近五年承担项目一览</span><span class="z mono">点击放大</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>团队风采</h2>
+        <p class="section-desc">课题组职工、毕业生与在校生风采展示。</p>
+      </div>
+      <div class="idx">04 / TEAM</div>
+    </div>
+
+    <div class="team-tabs">
+      <button class="tab-btn active" onclick="showPanel('staff', this)">职工风采</button>
+      <button class="tab-btn" onclick="showPanel('alumni', this)">毕业生风采</button>
+      <button class="tab-btn" onclick="showPanel('student', this)">在校生风采</button>
+    </div>
+
+    <div class="team-panel active" id="panel-staff">
+      <div class="photo-grid">
+        <div class="photo-card fade-in" onclick="openLightbox('images/staff-1.jpg')"><img src="images/staff-1.jpg" alt="职工风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/staff-2.jpg')"><img src="images/staff-2.jpg" alt="职工风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/staff-3.jpg')"><img src="images/staff-3.jpg" alt="职工风采"></div>
+      </div>
+    </div>
+
+    <div class="team-panel" id="panel-alumni">
+      <div class="photo-grid">
+        <div class="photo-card fade-in" onclick="openLightbox('images/alumni-1.jpg')"><img src="images/alumni-1.jpg" alt="毕业生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/alumni-2.jpg')"><img src="images/alumni-2.jpg" alt="毕业生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/alumni-3.jpg')"><img src="images/alumni-3.jpg" alt="毕业生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/alumni-4.jpg')"><img src="images/alumni-4.jpg" alt="毕业生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/alumni-5.jpg')"><img src="images/alumni-5.jpg" alt="毕业生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/alumni-6.jpg')"><img src="images/alumni-6.jpg" alt="毕业生风采"></div>
+      </div>
+    </div>
+
+    <div class="team-panel" id="panel-student">
+      <div class="photo-grid">
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-1.jpg')"><img src="images/student-1.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-2.jpg')"><img src="images/student-2.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-3.jpg')"><img src="images/student-3.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-4.jpg')"><img src="images/student-4.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-5.jpg')"><img src="images/student-5.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-6.jpg')"><img src="images/student-6.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-7.jpg')"><img src="images/student-7.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-8.jpg')"><img src="images/student-8.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-9.jpg')"><img src="images/student-9.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-10.jpg')"><img src="images/student-10.jpg" alt="在校生风采"></div>
+        <div class="photo-card fade-in" onclick="openLightbox('images/student-11.jpg')"><img src="images/student-11.jpg" alt="在校生风采"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>联系我们</h2>
+        <p class="section-desc">欢迎对炎症免疫相关疾病创新药物研发感兴趣的同学与合作者联系。</p>
+      </div>
+      <div class="idx">05 / CONTACT</div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <dl>
+          <dt>邮箱</dt><dd><a href="mailto:rebeccagold@imm.ac.cn">rebeccagold@imm.ac.cn</a></dd>
+          <dt>单位</dt><dd>中国医学科学院药物研究所</dd>
+          <dt>负责人</dt><dd>金晶 教授</dd>
+        </dl>
+      </div>
+      <div class="recruit-box">
+        <h3>2027年招生</h3>
+        <p>课题组长期招收对肿瘤药理学、炎症/纤维化疾病药理及炎症免疫调控方向感兴趣的博士、硕士研究生，欢迎具有药理学、免疫学、分子生物学背景的同学咨询报考。</p>
+        <p>请通过左侧邮箱联系，并简要介绍研究背景与兴趣方向。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> 金晶课题组 JJ Team · 中国医学科学院药物研究所
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="放大图片">
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, {threshold:0.1});
+  document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+  function openLightbox(src){
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  function showPanel(name, btn){
+    document.querySelectorAll('.team-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById('panel-'+name).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
